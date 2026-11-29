@@ -6,9 +6,10 @@
 *Полностью переработанный неоновый интерфейс, встроенный музыкальный плеер и эффект стекла.*
 
 [![Author](https://img.shields.io/badge/Author-desochka__official-ff3399?style=for-the-badge&logo=telegram)](https://t.me/desochka_official)
+[![Telegram Channel](https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/doxsof)
+[![Discord](https://img.shields.io/badge/Discord-@desochka__official-5865F2?style=for-the-badge&logo=discord)]()
 [![Version](https://img.shields.io/badge/Version-0.1.0-8b5cf6?style=for-the-badge)]()
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-34d399?style=for-the-badge&logo=nodedotjs)]()
-[![License](https://img.shields.io/badge/License-MIT-fbbf24?style=for-the-badge)]()
 
 <!-- Сюда добавь свой скриншот. Сделай скрин сайта, назови preview.png и положи в папку с проектом -->
 <img src="preview.png" alt="ShadowORBS Preview" width="800" style="border-radius: 16px; box-shadow: 0 0 20px rgba(255, 51, 153, 0.4);">
