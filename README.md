@@ -188,7 +188,7 @@ ShadowORBS <b>не использует твой токен</b> — все за�
 <br>
 
 <!-- ЗАМЕНИ ССЫЛКИ НА СВОИ ПАБЛИКИ, ЕСЛИ НУЖНО -->
-<a href="https://t.me/desochka_official">
+<a href="https://t.me/doxsof">
   <img src="https://img.shields.io/badge/📢_Мой_Telegram_Паблик-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Channel" height="40">
 </a>
 &nbsp;&nbsp;
