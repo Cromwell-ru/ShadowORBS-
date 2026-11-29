@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' ws://127.0.0.1:3000">
+  <title>ShadowORBS 0.1 | by desochka_official</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Красивый фон с волнами -->
+<div class="bg-waves">
+  <div class="wave"></div>
+  <div class="wave"></div>
+</div>
+
+<header id="titlebar">
+  <div class="tb-left">
+    <img src="assets/logo.png" alt="Logo" class="logo" onerror="this.style.display='none'">
+    <span class="tb-name">Shadow<span class="accent-text">ORBS</span></span>
+    <span class="tb-ver" id="tb-ver">0.1</span>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ЛЕВАЯ ЧАСТЬ (Фарминг) -->
+  <section class="left-panel">
+    <div class="glass-container status" id="status">
+      <div class="st-main">
+        <span class="beacon" id="beacon"><i></i></span>
+        <div class="st-text">
+          <h1 id="status-text">Готов к запуску</h1>
+          <p class="st-hint" id="status-hint">Нажми «Начать» — Discord перезапустится.</p>
+        </div>
+      </div>
+      <progress class="bar" id="bar" max="100" value="0" hidden></progress>
+      <div class="facts" id="facts" hidden>
+        <span class="fact"><b id="f-target">—</b></span>
+        <span class="fact"><span id="f-time">0:00</span></span>
+        <span class="fact"><span>забрано</span> <b id="f-claimed">0</b></span>
+      </div>
+    </div>
+
+    <div class="controls glass-container">
+      <button class="btn primary glow-btn" id="btn-start">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg> Начать
+      </button>
+      <button class="btn" id="btn-stop" disabled>
+        <svg class="ico" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg> Стоп
+      </button>
+      <button class="btn" id="btn-skip" disabled>Пропустить</button>
+      <button class="btn repair" id="btn-repair" hidden>Починить</button>
+    </div>
+
+    <!-- КОНТЕЙНЕР ЛОГОВ (КОНСОЛЬ) -->
+    <div class="glass-container console">
+      <div class="cn-head">
+        <span class="cn-title">Консоль</span>
+        <button class="ghost" id="btn-clearlog">Очистить</button>
+      </div>
+      <div class="cn-body" id="cn-body">
+        <!-- Вот сюда app.js будет выводить логи -->
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРАВАЯ ЧАСТЬ (Профиль и Музыка) -->
+  <section class="right-panel">
+    
+    <!-- КАРТОЧКА ПРОФИЛЯ -->
+    <div class="glass-container profile-card">
+      <div class="pr-banner" id="pr-banner"></div>
+      
+      <div class="pr-avatar-wrap">
+        <img src="" class="pr-avatar" id="pr-avatar" alt="Аватар">
+        <div class="pr-status" id="pr-status" style="background: #9ca3af;"></div>
+      </div>
+      
+      <div class="pr-info">
+        <h2 class="pr-name" id="pr-name">Загрузка...</h2>
+        <p class="pr-tag" id="pr-tag">@...</p>
+        
+        <div class="pr-badges" id="pr-badges"></div>
+        <div class="pr-divider"></div>
+
+        <div class="pr-section">
+          <span class="pr-label">Активность</span>
+          <p class="pr-activity" id="pr-activity">ShadowORBS 0.1</p>
+        </div>
+
+        <div class="pr-section">
+          <span class="pr-label">О себе</span>
+          <p class="pr-quote" id="pr-quote">Описание не установлено</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- МУЗЫКАЛЬНЫЙ ПЛЕЕР -->
+    <div class="glass-container music-player">
+      <div class="mp-track">
+        <span class="mp-title">Neon Dreams</span>
+        <span class="mp-artist">Synthwave Mix</span>
+      </div>
+      
+      <div class="mp-eq" id="eq">
+        <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+        <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+        <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+      </div>
+
+      <div class="mp-controls">
+        <button class="mp-btn" id="mp-prev">⏮</button>
+        <button class="mp-btn play" id="mp-play">▶</button>
+        <button class="mp-btn" id="mp-next">⏭</button>
+      </div>
+
+      <div class="mp-progress">
+        <span id="mp-cur">0:00</span>
+        <input type="range" id="mp-seek" value="0" min="0" max="100">
+        <span id="mp-dur">0:00</span>
+      </div>
+
+      <div class="mp-vol">
+        <span>🔈</span>
+        <input type="range" id="mp-vol" min="0" max="1" step="0.01" value="0.5">
+      </div>
+      
+      <audio id="audio" src="assets/music.mp3" loop></audio>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <div class="ft-left">
+    <span class="ft-author">Создатель: <b class="accent-text">desochka_official</b></span>
+    <button class="ft-link" id="lnk-tg">Telegram</button>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
