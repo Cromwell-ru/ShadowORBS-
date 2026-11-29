@@ -1,18 +1,38 @@
-<div align="center">
-
 # 🌌 ShadowORBS 0.1
 
-**Ультимативный, красивый и легкий фармер Орбов (Orbs) для Discord.**
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=ShadowORBS&fontSize=70&fontColor=ffffff&animation=twinkling&fontAlignY=35&desc=Ultimate%20Discord%20Orbs%20Farmer&descAlignY=55&descSize=20" width="100%"/>
+
+**Ультимативный, красивый и лёгкий фармер Орбов (Orbs) для Discord.**
 *Полностью переработанный неоновый интерфейс, встроенный музыкальный плеер и эффект стекла.*
 
-[![Author](https://img.shields.io/badge/Author-desochka__official-ff3399?style=for-the-badge&logo=telegram)](https://t.me/desochka_official)
-[![Telegram Channel](https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/doxsof)
-[![Discord](https://img.shields.io/badge/Discord-@desochka__official-5865F2?style=for-the-badge&logo=discord)]()
-[![Version](https://img.shields.io/badge/Version-0.1.0-8b5cf6?style=for-the-badge)]()
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-34d399?style=for-the-badge&logo=nodedotjs)]()
+<br>
 
-<!-- Сюда добавь свой скриншот. Сделай скрин сайта, назови preview.png и положи в папку с проектом -->
-<img src="preview.png" alt="ShadowORBS Preview" width="800" style="border-radius: 16px; box-shadow: 0 0 20px rgba(255, 51, 153, 0.4);">
+[![Author](https://img.shields.io/badge/Author-desochka__official-ff3399?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/desochka_official)
+[![Version](https://img.shields.io/badge/Version-0.1.0-8b5cf6?style=for-the-badge&logo=github&logoColor=white)]()
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-34d399?style=for-the-badge&logo=nodedotjs&logoColor=white)]()
+[![License](https://img.shields.io/badge/License-MIT-fbbf24?style=for-the-badge&logo=opensourceinitiative&logoColor=white)]()
+[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)]()
+[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)]()
+
+<br>
+
+<img src="preview.png" alt="ShadowORBS Preview" width="850" style="border-radius: 16px; box-shadow: 0 0 30px rgba(255, 51, 153, 0.5);">
+
+</div>
+
+---
+
+<div align="center">
+
+## 🎬 Видео-инструкция по установке
+
+**Не знаешь, как установить? Смотри подробный видео-гайд!**
+
+https://github.com/user-attachments/assets/2026-11-30-00-06-39.mp4
+
+*Если видео не воспроизводится — скачай файл `2026-11-30 00-06-39.mp4` из папки с проектом.*
 
 </div>
 
@@ -20,27 +40,142 @@
 
 ## ✨ Что делает ShadowORBS?
 
-* 🪙 **Фарминг Орбов (Orbs):** Программа автоматически принимает и выполняет квесты Discord (просмотр видео, симуляция запуска игр и т.д.), получая за это Орбы. Вам больше не нужно сидеть за игрой 15 минут — софт сделает всё сам.
-* 🎁 **Авто-получение наград:** Как только квест выполнен, ShadowORBS сам забирает награду и переходит к следующему, собирая Орбы для покупки Nitro и украшений профиля.
-* 🛡️ **Безопасность (Без токена):** Вам не нужно никуда вставлять свой токен. Программа перезапускает ваш *собственный* клиент Discord с отладочным портом и внедряет логику прямо в него. Все запросы идут от вашего лица.
-* 🎨 **Неоновый дизайн:** Стильный интерфейс в стиле киберпанк с эффектом стекла (Glassmorphism) и плавными анимациями.
-* 🎵 **Встроенный плеер:** Слушай любимую музыку прямо во время фарминга. Живой эквалайзер, перемотка и регулировка громкости.
-* 👤 **Твой профиль:** Программа автоматически подтягивает твою реальную аватарку, баннер, никнейм и статус прямо из запущенного Discord.
-* 🚀 **Работает в браузере:** Больше не нужно собирать тяжелые `.exe` файлы. Запускается одной командой в консоли и работает как локальный сайт.
+<div align="center">
+
+| 🪙 **Фарминг Орбов** | 🎁 **Авто-награды** | 🛡️ **Безопасность** |
+|:---:|:---:|:---:|
+| Автоматически принимает и выполняет квесты Discord (просмотр видео, симуляция запуска игр и т.д.), получая Орбы | Как только квест выполнен — сам забирает награду и переходит к следующему | **Без токена!** Программа перезапускает твой собственный клиент Discord с отладочным портом |
+
+| 🎨 **Неоновый дизайн** | 🎵 **Встроенный плеер** | 👤 **Твой профиль** |
+|:---:|:---:|:---:|
+| Киберпанк-стиль с Glassmorphism, неоновым свечением и плавными анимациями | Слушай музыку во время фарминга — живой эквалайзер, перемотка и громкость | Автоматически подтягивает реальную аватарку, баннер, никнейм и статус из Discord |
+
+| 🚀 **Работает в браузере** | ⚡ **Лёгкий и быстрый** | 🔄 **Авто-обновления** |
+|:---:|:---:|:---:|
+| Не нужно собирать тяжёлые `.exe` — запускается одной командой как локальный сайт | Минимум зависимостей, мгновенный запуск | Всегда актуальная логика квестов Discord |
+
+</div>
 
 ---
 
 ## 🛠 Установка и запуск
 
-Для работы программы вам понадобится установленный [Node.js](https://nodejs.org/) (версия 18 или выше) и клиент Discord.
+> ⚡ **Быстрый старт за 3 шага** — подробнее в [видео-инструкции](#-видео-инструкция-по-установке)
 
-1. **Скачайте проект:**
-   Нажмите зеленую кнопку `Code` сверху и выберите `Download ZIP`. Распакуйте архив в удобную папку.
+### 📋 Требования
 
-2. **Откройте терминал (командную строку):**
-   В папке с проектом нажмите правой кнопкой мыши (или зажмите Shift) и выберите «Открыть окно команд» / «Открыть в терминале».
+| Компонент | Версия |
+|-----------|--------|
+| [Node.js](https://nodejs.org/) | **18+** |
+| Discord (десктопный клиент) | Любая актуальная |
+| ОС | Windows 10/11 |
 
-3. **Установите зависимости:**
-   Введите эту команду и нажмите Enter (подождите, пока скачаются библиотеки):
-   ```bash
-   npm install
+### 🚀 Шаги установки
+
+**1️⃣ Скачай проект**
+
+Нажми зелёную кнопку `Code` сверху → `Download ZIP`. Распакуй архив в удобную папку.
+
+**2️⃣ Открой терминал**
+
+В папке с проектом нажми правой кнопкой мыши (или зажми `Shift`) → «Открыть окно команд» / «Открыть в терминале».
+
+**3️⃣ Установи зависимости**
+
+```bash
+npm install
+```
+
+**4️⃣ Запусти**
+
+```bash
+npm start
+```
+
+**5️⃣ Готово!** 🎉
+
+Открой браузер и перейди по адресу, который появится в консоли (обычно `http://localhost:3000`).
+
+---
+
+## 🎮 Как пользоваться
+
+<div align="center">
+
+```
+┌─────────────────────────────────────────────────┐
+│  1. Запусти Discord (если ещё не запущен)       │
+│  2. Запусти ShadowORBS через npm start          │
+│  3. Открой локальный сайт в браузере            │
+│  4. Нажми "Start" — и наслаждайся фармом! 🪙   │
+└─────────────────────────────────────────────────┘
+```
+
+</div>
+
+> ⚠️ **Важно:** ShadowORBS перезапустит твой Discord с отладочным портом. Не закрывай консоль во время работы программы.
+
+---
+
+## 📁 Структура проекта
+
+```
+ShadowORBS/
+├── 📄 index.js          # Точка входа
+├── 📄 package.json      # Зависимости и скрипты
+├── 🖼️ preview.png       # Скриншот интерфейса
+├── 🎬 2026-11-30 00-06-39.mp4  # Видео-инструкция
+├── 📂 public/           # Веб-интерфейс
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+└── 📂 src/              # Логика фармера
+```
+
+---
+
+## ❓ FAQ
+
+<details>
+<summary><b>🔒 Это безопасно? Мой аккаунт не забанят?</b></summary>
+<br>
+ShadowORBS <b>не использует твой токен</b> — все запросы идут от твоего собственного клиента Discord, как если бы ты сам выполнял квесты. Это максимально безопасный подход.
+</details>
+
+<details>
+<summary><b>💻 Работает ли на macOS / Linux?</b></summary>
+<br>
+Основная поддержка — Windows. На других ОС может потребоваться ручная настройка путей к Discord.
+</details>
+
+<details>
+<summary><b>🔄 Программа не запускается — что делать?</b></summary>
+<br>
+Убедись, что установлен Node.js 18+, Discord запущен, и порт не занят другим приложением. Попробуй перезапустить терминал.
+</details>
+
+<details>
+<summary><b>🎵 Можно ли отключить музыку?</b></summary>
+<br>
+Да, плеер можно свернуть или выключить прямо в интерфейсе — он не влияет на фарминг.
+</details>
+
+---
+
+<div align="center">
+
+## 💜 Сделано с любовью для сообщества
+
+**Автор:** [desochka_official](https://t.me/desochka_official) · **Лицензия:** MIT · **Версия:** 0.1.0
+
+<br>
+
+[![Telegram](https://img.shields.io/badge/Telegram-Написать-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/desochka_official)
+
+<br>
+
+*⭐ Поставь звёздочку, если проект тебе помог!*
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=120&section=footer" width="100%"/>
+
+</div>
