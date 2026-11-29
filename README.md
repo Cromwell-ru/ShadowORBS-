@@ -1,14 +1,15 @@
-# 🌌 ShadowORBS 0.1
-
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=ShadowORBS&fontSize=70&fontColor=ffffff&animation=twinkling&fontAlignY=35&desc=Ultimate%20Discord%20Orbs%20Farmer&descAlignY=55&descSize=20" width="100%"/>
+<!-- КРАСИВАЯ ШАПКА С ГРАДИЕНТОМ -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=250&section=header&text=ShadowORBS&fontSize=90&fontColor=ffffff&animation=twinkling&fontAlignY=35&desc=Ultimate%20Discord%20Orbs%20Farmer%20v0.1&descAlignY=60&descSize=25" width="100%"/>
 
+<!-- ПОДЗАГОЛОВОК -->
 **Ультимативный, красивый и лёгкий фармер Орбов (Orbs) для Discord.**
 *Полностью переработанный неоновый интерфейс, встроенный музыкальный плеер и эффект стекла.*
 
 <br>
 
+<!-- БЕЙДЖИ -->
 [![Author](https://img.shields.io/badge/Author-desochka__official-ff3399?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/desochka_official)
 [![Version](https://img.shields.io/badge/Version-0.1.0-8b5cf6?style=for-the-badge&logo=github&logoColor=white)]()
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-34d399?style=for-the-badge&logo=nodedotjs&logoColor=white)]()
@@ -18,11 +19,15 @@
 
 <br>
 
+<!-- СКРИНШОТ -->
 <img src="preview.png" alt="ShadowORBS Preview" width="850" style="border-radius: 16px; box-shadow: 0 0 30px rgba(255, 51, 153, 0.5);">
 
 </div>
 
----
+<br>
+
+<!-- РАЗДЕЛИТЕЛЬ -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3&width=100%"/>
 
 <div align="center">
 
@@ -30,15 +35,21 @@
 
 **Не знаешь, как установить? Смотри подробный видео-гайд!**
 
+<br>
+
 https://github.com/user-attachments/assets/930ab115-f3a3-4227-960a-947657dfd717
+
+<br>
 
 *Если видео не воспроизводится — скачай файл `2026-11-30 00-06-39.mp4` из папки с проектом.*
 
 </div>
 
----
+<br>
 
-## ✨ Что делает ShadowORBS?
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3&width=100%"/>
+
+## ✨ Почему выбирают ShadowORBS?
 
 <div align="center">
 
@@ -56,7 +67,9 @@ https://github.com/user-attachments/assets/930ab115-f3a3-4227-960a-947657dfd717
 
 </div>
 
----
+<br>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3&width=100%"/>
 
 ## 🛠 Установка и запуск
 
@@ -115,21 +128,23 @@ npm start
 
 > ⚠️ **Важно:** ShadowORBS перезапустит твой Discord с отладочным портом. Не закрывай консоль во время работы программы.
 
----
+<br>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3&width=100%"/>
 
 ## 📁 Структура проекта
 
-```
+```bash
 ShadowORBS/
-├── 📄 index.js          # Точка входа
-├── 📄 package.json      # Зависимости и скрипты
-├── 🖼️ preview.png       # Скриншот интерфейса
+├── 📄 index.js                 # Точка входа
+├── 📄 package.json             # Зависимости и скрипты
+├── 🖼️ preview.png              # Скриншот интерфейса
 ├── 🎬 2026-11-30 00-06-39.mp4  # Видео-инструкция
-├── 📂 public/           # Веб-интерфейс
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-└── 📂 src/              # Логика фармера
+├── 📂 public/                  # Веб-интерфейс
+│   ├── index.html              # Главная страница
+│   ├── style.css               # Неоновые стили
+│   └── script.js               # Логика интерфейса
+└── 📂 src/                     # Ядро программы (логика фармера)
 ```
 
 ---
@@ -160,8 +175,36 @@ ShadowORBS <b>не использует твой токен</b> — все за�
 Да, плеер можно свернуть или выключить прямо в интерфейсе — он не влияет на фарминг.
 </details>
 
----
+<br>
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3&width=100%"/>
+
+<div align="center">
+
+## 🌟 Мои паблики и соцсети
+
+*Присоединяйся к сообществу, следи за обновлениями и задавай вопросы!*
+
+<br>
+
+<!-- ЗАМЕНИ ССЫЛКИ НА СВОИ ПАБЛИКИ, ЕСЛИ НУЖНО -->
+<a href="https://t.me/desochka_official">
+  <img src="https://img.shields.io/badge/📢_Мой_Telegram_Паблик-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Channel" height="40">
+</a>
+&nbsp;&nbsp;
+<a href="https://t.me/desochka_official">
+  <img src="https://img.shields.io/badge/💬_Связь_с_автором-ff3399?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Contact" height="40">
+</a>
+&nbsp;&nbsp;
+<a href="https://github.com/Cromwell-ru/ShadowORBS-">
+  <img src="https://img.shields.io/badge/⭐_GitHub_Репозиторий-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" height="40">
+</a>
+
+</div>
+
+<br>
+
+<!-- КРАСИВЫЙ ФУТЕР -->
 <div align="center">
 
 ## 💜 Сделано с любовью для сообщества
@@ -170,12 +213,10 @@ ShadowORBS <b>не использует твой токен</b> — все за�
 
 <br>
 
-[![Telegram](https://img.shields.io/badge/Telegram-Написать-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/desochka_official)
+*⭐ Поставь звёздочку, если проект тебе помог!*
 
 <br>
 
-*⭐ Поставь звёздочку, если проект тебе помог!*
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=120&section=footer" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=150&section=footer" width="100%"/>
 
 </div>
