@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; connect-src 'self' ws://127.0.0.1:3000">
+  <title>ShadowORBS | by desochka_official</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-waves" aria-hidden="true">
+  <div class="wave"></div><div class="wave"></div>
+  <div class="aurora"></div><div class="aurora b"></div>
+  <canvas id="orbs"></canvas><div class="sheen"></div><div class="grain"></div>
+</div>
+
+<header id="titlebar">
+  <div class="tb-left">
+    <img src="assets/logo.png" alt="" class="logo">
+    <span class="tb-name">Shadow<span class="accent-text">ORBS</span></span>
+    <span class="tb-ver" id="tb-ver">0.1</span>
+  </div>
+  <div class="tb-right">
+    <span class="clock" id="clock">00:00</span>
+    <span class="battery" id="battery" title="Батарея"><i></i><span id="battery-text">—</span></span>
+    <span class="conn" id="conn" title="Связь с программой"><i></i><span id="conn-text">Подключение...</span></span>
+    <button class="chip-btn icon" id="btn-collapse-all" type="button" title="Свернуть всё">▾</button>
+    <button class="chip-btn icon" id="btn-sound" type="button" title="Звук / Sound">♪</button>
+    <button class="chip-btn icon" id="btn-fx" type="button" title="Эффекты / Effects">✦</button>
+    <button class="chip-btn icon" id="btn-accent" type="button" title="Цвет / Accent"><i class="swatch"></i></button>
+    <button class="chip-btn icon" id="btn-help" type="button" title="?">?</button>
+    <button class="chip-btn" id="btn-lang" type="button" aria-label="Language">EN</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="left-panel">
+    <div class="glass-container status" id="status">
+      <div class="st-main">
+        <div class="ring" id="ring" aria-hidden="true">
+          <div class="ring-core">
+            <span class="ring-text" id="ring-text"></span>
+            <span class="beacon" id="beacon"><i></i></span>
+          </div>
+        </div>
+        <div class="st-text">
+          <h1 id="status-text">Готов к запуску</h1>
+          <p class="st-hint" id="status-hint">Нажми «Начать» — Discord перезапустится.</p>
+        </div>
+      </div>
+      <div class="facts" id="facts" hidden>
+        <div class="fact wide"><span class="fact-k" data-i18n="fact_quest">Квест</span><b id="f-target">—</b></div>
+        <div class="fact"><span class="fact-k" data-i18n="fact_time">Время</span><b id="f-time">0:00</b></div>
+        <div class="fact"><span class="fact-k" data-i18n="fact_session">Сессия</span><b id="f-session">0:00</b></div>
+        <div class="fact"><span class="fact-k" data-i18n="f_claimed">забрано</span><b id="f-claimed">0</b></div>
+        <div class="fact"><span class="fact-k" data-i18n="tl_left">осталось</span><b id="f-left">0</b></div>
+        <div class="fact warn" id="f-manual-wrap" hidden><span class="fact-k" data-i18n="tl_manual">забрать вручную</span><b id="f-manual">0</b></div>
+      </div>
+      <div class="done-list" id="done-list" hidden></div>
+    </div>
+
+    <div class="controls glass-container">
+      <button class="btn primary glow-btn" id="btn-start" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg><span data-i18n="btn_start">Начать</span></button>
+      <button class="btn" id="btn-stop" type="button" disabled><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg><span data-i18n="btn_stop">Стоп</span></button>
+      <button class="btn" id="btn-skip" type="button" disabled><svg class="ico" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7z"/><rect x="16" y="5" width="3" height="14" rx="1"/></svg><span data-i18n="btn_skip">Пропустить</span></button>
+      <button class="btn repair" id="btn-repair" type="button" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="btn_repair">Починить</span></button>
+    </div>
+
+    <div class="glass-container console" id="console-block">
+      <div class="cn-head">
+        <span class="cn-title" data-i18n="console">Консоль</span>
+        <div class="cn-filters" role="tablist">
+          <button class="flt active" type="button" data-f="all" data-i18n="f_all">Всё</button>
+          <button class="flt" type="button" data-f="ok" data-i18n="f_ok">Успех</button>
+          <button class="flt" type="button" data-f="err" data-i18n="f_err">Ошибки</button>
+        </div>
+        <div class="cn-actions">
+          <button class="ghost" id="btn-export" type="button" data-i18n="export">Экспорт</button>
+          <button class="ghost" id="btn-copylog" type="button" data-i18n="copy">Копировать</button>
+          <button class="ghost" id="btn-clearlog" type="button" data-i18n="clear">Очистить</button>
+        </div>
+      </div>
+      <div class="cn-body" id="cn-body" data-filter="all">
+        <div class="log" id="log"></div>
+        <div class="log-empty" id="log-empty" data-i18n="empty">Здесь появится всё, что делает программа.</div>
+        <button class="jump" id="btn-jump" type="button" hidden data-i18n="jump">Новые записи</button>
+      </div>
+    </div>
+
+    <div class="glass-container security" id="security-block">
+      <div class="sec-head">
+        <span class="sec-title">Безопасность</span>
+        <button class="sec-collapse-btn" id="btn-collapse-security" type="button" title="Свернуть">▾</button>
+      </div>
+      <div class="sec-grid">
+        <div class="sec-item" id="ind-vpn"><i></i><span>VPN</span></div>
+        <div class="sec-item" id="ind-proxy"><i></i><span>Прокси</span></div>
+        <div class="sec-item" id="ind-token"><i></i><span>Токен</span></div>
+        <div class="sec-item" id="ind-admin"><i></i><span>Права</span></div>
+        <div class="sec-item" id="ind-port"><i></i><span>Порт 9222</span></div>
+        <div class="sec-item" id="ind-net"><i></i><span>Discord</span></div>
+        <div class="sec-item" id="ind-version"><i></i><span>Discord версия</span></div>
+        <div class="sec-item" id="ind-devtools"><i></i><span>DevTools</span></div>
+        <div class="sec-item" id="ind-captcha"><i></i><span>Капча</span></div>
+        <div class="sec-item" id="ind-ban"><i></i><span>Бан</span></div>
+        <div class="sec-item" id="ind-ping"><i></i><span>Пинг</span></div>
+        <div class="sec-item" id="ind-speed"><i></i><span>Скорость</span></div>
+      </div>
+      <div class="sec-advice">💡 Совет: Не забудь включить VPN.</div>
+    </div>
+  </section>
+
+  <section class="right-panel">
+    <div id="profileWrapper" style="position: relative;">
+      <div class="profile-closed" id="profileClosedState" style="display: none;">
+        <button class="btn rpc-toggle-btn" id="openProfileBtn" type="button"><svg class="ico" viewBox="0 0 24 24" style="margin-right: 6px;"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>RFA Профиль</span></button>
+      </div>
+      <div class="glass-container profile-card loading" id="profile">
+        <div class="pr-banner" id="pr-banner"></div>
+        <button class="collapse-btn" id="collapseProfileBtn" title="Свернуть профиль" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+        <button class="pr-refresh" id="pr-refresh" type="button" title="Обновить профиль"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pr-avatar-wrap"><img src="" class="pr-avatar" id="pr-avatar" alt=""><div class="pr-status" id="pr-status" style="background:#9ca3af"></div></div>
+        <div class="pr-info">
+          <h2 class="pr-name" id="pr-name">Профиль не загружен</h2>
+          <p class="pr-tag"><span id="pr-tag">Появится после запуска Discord</span><span class="pr-pron" id="pr-pron"></span></p>
+          <div class="pr-badges" id="pr-badges"></div>
+          <div class="pr-stats" id="pr-stats" hidden>
+            <div class="stat"><b id="st-guilds">0</b><span data-i18n="pr_servers">серверов</span></div>
+            <div class="stat"><b id="st-friends">0</b><span data-i18n="pr_friends">друзей</span></div>
+            <div class="stat"><b id="st-age">—</b><span data-i18n="pr_age">аккаунту</span></div>
+          </div>
+          <div class="hwid-status" id="hwidStatus" style="margin-top:10px; display:flex; align-items:center; gap:8px; padding:8px 12px; background:var(--glass-2); border:1px solid rgba(255,255,255,.06); border-radius:var(--r-md); font-size:12px; color:var(--muted);">
+            <span class="hwid-label" style="font-weight:700; color:var(--neon-pink);">HWID:</span>
+            <span class="hwid-value" id="hwidValue" style="font-family:var(--mono); color:var(--text); font-size:11px;">Загрузка...</span>
+          </div>
+          <div class="pr-section"><span class="pr-label" data-i18n="pr_activity">Активность</span><p class="pr-activity"><i class="live-dot"></i><span id="pr-activity">ShadowORBS</span></p></div>
+          <div class="pr-section"><span class="pr-label" data-i18n="pr_about">О себе</span><p class="pr-quote" id="pr-quote">Описание не установлено</p></div>
+          <div style="margin-top: 14px;"><button class="btn rpc-toggle-btn" id="btn-profile-token" type="button"><svg class="ico" viewBox="0 0 24 24" style="margin-right: 6px;"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ввести токен профиля</span></button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-stack">
+      <button class="btn rpc-toggle-btn" id="btn-cloner" type="button"><svg class="ico" viewBox="0 0 24 24" style="margin-right: 8px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 21v-2a4 4 0 0 0-3-3.87" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Клонер серверов</span></button>
+      <button class="btn rpc-toggle-btn" id="btn-rpc-menu" type="button"><svg class="ico" viewBox="0 0 24 24" style="margin-right: 8px;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>RPC Статусы</span></button>
+      <button class="btn rpc-toggle-btn" id="btn-webhook" type="button"><svg class="ico" viewBox="0 0 24 24" style="margin-right: 8px;"><path d="M4 6h16M4 12h16m-7 6h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Webhook</span></button>
+    </div>
+
+    <div class="glass-container rpc-widget" id="rpc-widget">
+      <img id="rpc-widget-img" src="assets/logo.png" alt="">
+      <div>
+        <div class="rpc-name" id="rpc-widget-name">RPC не установлен</div>
+        <div class="rpc-state" id="rpc-widget-state">Нажмите «RPC Статусы»</div>
+      </div>
+    </div>
+
+    <div class="glass-container music-player" style="margin-top: 8px;">
+      <div class="mp-top">
+        <div class="mp-eq paused" id="eq" aria-hidden="true"><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div></div>
+        <div class="mp-track"><span class="mp-title" id="mp-title">Neon Dreams</span><span class="mp-artist" id="mp-artist">Synthwave Mix</span></div>
+      </div>
+      <div class="mp-progress"><span id="mp-cur">0:00</span><input type="range" id="mp-seek" value="0" min="0" max="100" step="0.1" aria-label="Перемотка"><span id="mp-dur">0:00</span></div>
+      <div class="mp-row">
+        <div class="mp-controls">
+          <button class="mp-btn" id="mp-prev" type="button" aria-label="Назад на 10 секунд"><svg viewBox="0 0 24 24"><path d="M11 6v12L3 12zM21 6v12l-8-6z"/></svg></button>
+          <button class="mp-btn play" id="mp-play" type="button" aria-label="Играть"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+          <button class="mp-btn" id="mp-next" type="button" aria-label="Вперёд на 10 секунд"><svg viewBox="0 0 24 24"><path d="M13 6v12l8-6zM3 6v12l8-6z"/></svg></button>
+        </div>
+        <div class="mp-vol">
+          <button class="mp-btn small" id="mp-mute" type="button" aria-label="Звук"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="vol-wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <input type="range" id="mp-vol" min="0" max="1" step="0.01" value="0.5" aria-label="Громкость">
+        </div>
+      </div>
+      <audio id="audio" src="assets/music.mp3" loop preload="metadata"></audio>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="ft-author"><span data-i18n="creator">Создатель:</span> <b class="accent-text">desochka_official</b></span>
+  <span class="hotkeys"><span><span class="kbd">Ctrl+Enter</span> старт</span><span><span class="kbd">Esc</span> стоп</span><span><span class="kbd">Ctrl+L</span> очистить</span></span>
+  <button class="ft-link" id="lnk-donate" type="button" data-i18n="donate">Поддержать</button>
+  <button class="ft-link" id="lnk-tg" type="button">Telegram</button>
+</footer>
+
+<div id="toasts"></div>
+
+<!-- МОДАЛКА: ПОМОЩЬ -->
+<div class="modal" id="modal-help" hidden><div class="modal-card glass-container">
+  <h3 data-i18n="help_title">Как это работает</h3>
+  <ol class="steps">
+    <li><b data-i18n="help_s1_t"></b><span data-i18n="help_s1_b"></span></li>
+    <li><b data-i18n="help_s2_t"></b><span data-i18n="help_s2_b"></span></li>
+    <li><b data-i18n="help_s3_t"></b><span data-i18n="help_s3_b"></span></li>
+  </ol>
+  <div class="vpn"><b data-i18n="vpn_t"></b> <span data-i18n="vpn_b"></span></div>
+  <button class="btn primary" data-close type="button">OK</button>
+</div></div>
+
+<!-- МОДАЛКА: ДОНАТ -->
+<div class="modal" id="modal-donate" hidden><div class="modal-card glass-container">
+  <h3 data-i18n="donate_title">Поддержать автора</h3>
+  <div class="addr" id="donate-addr">…</div>
+  <p class="note" data-i18n="donate_net">Только сеть TRON</p>
+  <button class="btn primary" id="btn-copyaddr" type="button" data-i18n="copy">Копировать</button>
+  <button class="btn" data-close type="button">OK</button>
+</div></div>
+
+<!-- МОДАЛКА: ГЛАВНОЕ МЕНЮ RPC -->
+<div class="modal" id="modal-rpc-main" hidden><div class="modal-card glass-container">
+  <h3>Управление статусами</h3>
+  <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">Создайте новый красивый статус или включите сохраненный.</p>
+  <button class="btn primary" id="btn-rpc-create" type="button" style="margin-bottom: 8px;">➕ Создать новый статус</button>
+  <button class="btn" id="btn-rpc-my" type="button" style="margin-bottom: 8px;">📂 Мои конфиги</button>
+  <button class="btn" id="btn-rpc-disable" type="button" style="margin-bottom: 8px; border-color: rgba(248,113,113,.5); color: var(--danger);">🚫 Выключить статус</button>
+  <button class="btn" data-close type="button" style="margin-top: 10px;">Закрыть</button>
+</div></div>
+
+<!-- МОДАЛКА: МАСТЕР СОЗДАНИЯ (WIZARD) -->
+<div class="modal" id="modal-rpc-wizard" hidden><div class="modal-card glass-container">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+    <h3 id="wizard-title">Создание статуса</h3>
+    <span id="wizard-step-indicator" style="font-size: 12px; color: var(--neon-pink); font-weight: bold;">Шаг 1 из 4</span>
+  </div>
+
+  <div class="wizard-step" id="wizard-step-1">
+    <label style="font-size: 13px; color: var(--muted);">Придумайте название для этого конфига</label>
+    <div class="input-group" style="margin-top: 6px;">
+      <input type="text" id="wiz-conf-name" placeholder="Например: Мой Стрим, Играю в CS2...">
+    </div>
+  </div>
+
+  <div class="wizard-step" id="wizard-step-2" hidden>
+    <label style="font-size: 13px; color: var(--muted);">Что делает аккаунт?</label>
+    <div class="input-group" style="margin-top: 6px;">
+      <select id="wiz-type">
+        <option value="PLAYING">🎮 Играет в</option>
+        <option value="STREAMING">🔴 Стримит</option>
+        <option value="LISTENING">🎵 Слушает</option>
+        <option value="WATCHING">📺 Смотрит</option>
+      </select>
+    </div>
+    <div class="input-group" id="wiz-url-group" hidden style="margin-top: 10px;">
+      <label>Ссылка на Twitch (обязательно для стрима)</label>
+      <input type="text" id="wiz-url" placeholder="https://twitch.tv/твой_ник">
+    </div>
+  </div>
+
+  <div class="wizard-step" id="wizard-step-3" hidden>
+    <div class="input-group">
+      <label>Название (Обязательно)</label>
+      <input type="text" id="wiz-name" placeholder="CS2, Spotify, Кино...">
+    </div>
+    <div class="input-group" style="margin-top: 8px;">
+      <label>Описание (Details)</label>
+      <input type="text" id="wiz-details" placeholder="Играю с друзьями">
+    </div>
+    <div class="input-group" style="margin-top: 8px;">
+      <label>Состояние (State)</label>
+      <input type="text" id="wiz-state" placeholder="Уже 2 часа">
+    </div>
+  </div>
+
+  <div class="wizard-step" id="wizard-step-4" hidden>
+    <div class="input-group">
+      <label>Ссылка на картинку (URL)</label>
+      <input type="text" id="wiz-image" placeholder="https://i.imgur.com/...png">
+    </div>
+    <div class="rpc-warning" style="margin-top: 12px;">
+      <div>Для работы статуса нужен токен. Он сохранится в вашем браузере и никуда не отправится.</div>
+    </div>
+    <div class="input-group" style="margin-top: 8px;">
+      <label>Токен Discord (обязательно)</label>
+      <input type="password" id="wiz-token" placeholder="Вставьте ваш токен">
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 10px; margin-top: 20px;">
+    <button class="btn" id="wiz-btn-prev" type="button" style="flex: 1;" hidden>Назад</button>
+    <button class="btn primary" id="wiz-btn-next" type="button" style="flex: 2;">Далее</button>
+  </div>
+</div></div>
+
+<!-- МОДАЛКА: СПИСОК КОНФИГОВ -->
+<div class="modal" id="modal-rpc-my" hidden><div class="modal-card glass-container">
+  <h3>Мои конфиги</h3>
+  <div class="rpc-list" id="rpc-list"></div>
+  <button class="btn" data-close type="button" style="margin-top: 14px;">Закрыть</button>
+</div></div>
+
+<!-- МОДАЛКА: ТОКЕН ПРОФИЛЯ -->
+<div class="modal" id="modal-profile-token" hidden><div class="modal-card glass-container">
+  <h3>Загрузить профиль</h3>
+  <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">Введите токен Discord, чтобы подтянуть аватарку, баннер и описание. Токен живет только эту сессию.</p>
+  <div class="input-group">
+    <label>Токен Discord</label>
+    <input type="password" id="prof-token-input" placeholder="Вставьте токен">
+  </div>
+  <div style="display: flex; gap: 10px; margin-top: 15px;">
+    <button class="btn primary" id="btn-prof-load" type="button">Подтянуть</button>
+    <button class="btn" data-close type="button">Отмена</button>
+  </div>
+</div></div>
+
+<!-- МОДАЛКА: КЛОНЕР СЕРВЕРОВ -->
+<div class="modal" id="modal-cloner" hidden><div class="modal-card glass-container">
+  <h3>Клонер серверов</h3>
+  <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">Скопирует структуру с одного сервера на другой. <b>Внимание:</b> все старые каналы на целевом сервере будут удалены!</p>
+  <div class="input-group"><label>ID исходного сервера</label><input type="text" id="cloner-source" placeholder="123456789012345678"></div>
+  <div class="input-group" style="margin-top: 8px;"><label>ID целевого сервера</label><input type="text" id="cloner-target" placeholder="987654321098765432"></div>
+  <div class="input-group" style="margin-top: 8px;"><label>Токен Discord (ваш)</label><input type="password" id="cloner-token" placeholder="Вставьте токен"></div>
+  <div style="margin-top: 15px;">
+    <label style="font-size: 12px; color: var(--muted); font-weight: 600; padding-left: 4px; display: block; margin-bottom: 8px;">Что клонировать:</label>
+    <div class="cloner-options" id="cloner-options">
+      <label class="cloner-check"><input type="checkbox" id="opt-name" checked> <span>Аватар и Название</span></label>
+      <label class="cloner-check"><input type="checkbox" id="opt-channels" checked> <span>Чаты</span></label>
+      <label class="cloner-check"><input type="checkbox" id="opt-categories" checked> <span>Категории</span></label>
+      <label class="cloner-check"><input type="checkbox" id="opt-roles" checked> <span>Роли</span></label>
+      <label class="cloner-check"><input type="checkbox" id="opt-emojis" checked> <span>Эмодзи</span></label>
+      <label class="cloner-check"><input type="checkbox" id="opt-all" checked> <span>Все сразу</span></label>
+    </div>
+  </div>
+  <div class="rpc-warning" style="margin-top: 12px;">
+    <div>Клонирование может занять несколько минут из-за лимитов Discord API.</div>
+  </div>
+  <div style="display: flex; gap: 10px; margin-top: 15px;">
+    <button class="btn primary" id="btn-cloner-start" type="button">Начать клонирование</button>
+    <button class="btn" data-close type="button">Отмена</button>
+  </div>
+</div></div>
+
+<!-- МОДАЛКА: WEBHOOK -->
+<div class="modal" id="modal-webhook" hidden><div class="modal-card glass-container" style="width: min(900px, 95vw);">
+  <h3>Отправка Webhook</h3>
+  <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">Вставьте ссылку на ваш вебхук Discord. После этого откроются настройки.</p>
+
+  <div class="input-group">
+    <label>URL Webhook</label>
+    <input type="text" id="wh-url" placeholder="https://discord.com/api/webhooks/...">
+  </div>
+
+  <button class="btn primary" id="wh-check" type="button" style="margin-top: 10px;">Проверить и открыть</button>
+
+  <div id="wh-settings" hidden style="margin-top: 20px; border-top: 1px solid var(--glass-border); padding-top: 15px;">
+    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+      <button class="btn active" id="wh-tab-v1" type="button" style="flex: 1;">Обычный (Embed)</button>
+      <button class="btn" id="wh-tab-v2" type="button" style="flex: 1;">Контейнер V2</button>
+    </div>
+
+    <div class="wh-layout">
+      <div class="wh-editor-col">
+        <div id="wh-content-v1">
+          <div class="wh-row">
+            <div class="input-group"><label>Имя отправителя</label><input type="text" id="wh-v1-username" placeholder="ShadowORBS"></div>
+            <div class="input-group"><label>Аватар бота</label><input type="text" id="wh-v1-avatar-url" placeholder="https://..."></div>
+          </div>
+          <div class="wh-row" style="margin-top: 8px;">
+            <div class="input-group"><label>Автор (Имя)</label><input type="text" id="wh-v1-author-name" placeholder="Автор"></div>
+            <div class="input-group"><label>Иконка автора</label><input type="text" id="wh-v1-author-icon" placeholder="https://..."></div>
+          </div>
+          <div class="input-group" style="margin-top: 8px;"><label>Заголовок (Title)</label><input type="text" id="wh-v1-title" placeholder="Например: Наказания"></div>
+          <div class="input-group" style="margin-top: 8px;"><label>Описание</label><textarea id="wh-v1-desc" class="wh-textarea" placeholder="Текст описания..."></textarea></div>
+          <div class="wh-row" style="margin-top: 8px;">
+            <div class="input-group"><label>Цвет рамки</label><input type="color" id="wh-v1-color" value="#5865f2" style="height: 45px; padding: 4px; cursor: pointer;"></div>
+            <div class="input-group"><label>Картинка (Image)</label><input type="text" id="wh-v1-image" placeholder="https://..."></div>
+          </div>
+          <div class="input-group" style="margin-top: 8px;"><label>Миниатюра (Thumbnail)</label><input type="text" id="wh-v1-thumbnail" placeholder="https://..."></div>
+          <div class="input-group" style="margin-top: 8px;"><label>Поля (Название | Значение)</label><textarea id="wh-v1-fields" class="wh-textarea" placeholder="Мут | !mute @user&#10;Бан | !ban @user"></textarea></div>
+          <div class="wh-row" style="margin-top: 8px;">
+            <div class="input-group"><label>Футер (Текст)</label><input type="text" id="wh-v1-footer" placeholder="By ShadowORBS"></div>
+            <div class="input-group"><label>Иконка футера</label><input type="text" id="wh-v1-footer-icon" placeholder="https://..."></div>
+          </div>
+        </div>
+
+        <div id="wh-content-v2" hidden>
+          <div class="input-group"><label>Ссылка на GIF/Видео</label><input type="text" id="wh-v2-gif" placeholder="https://..."></div>
+          <div class="input-group" style="margin-top: 8px;"><label>Текст (Поддерживает Markdown)</label><textarea id="wh-v2-text" class="wh-textarea" placeholder="> **CR4SH Bot 1**: [Нажмите здесь](https://...)"></textarea></div>
+          <div class="input-group" style="margin-top: 8px;"><label>Футер</label><input type="text" id="wh-v2-footer" placeholder="Пропишите !help"></div>
+        </div>
+      </div>
+
+      <div class="wh-preview-col">
+        <label style="font-size: 12px; color: var(--muted); display: block; margin-bottom: 8px;">Превью:</label>
+        <div class="wh-preview" id="wh-preview"></div>
+        <button class="btn primary" id="wh-send" type="button" style="margin-top: 15px; width: 100%;">Отправить сообщение</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn" data-close type="button" style="margin-top: 15px;">Закрыть</button>
+</div></div>
+
+<!-- МОДАЛКА: ВВОД ТОКЕНА ДЛЯ RPC -->
+<div class="modal" id="modal-rpc-token" hidden><div class="modal-card glass-container" style="width: min(400px, 90vw);">
+  <h3>Введите токен Discord</h3>
+  <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">Для включения статуса нужен токен вашего аккаунта. Он сохранится в браузере и никуда не отправится.</p>
+  <div class="input-group">
+    <label>Токен</label>
+    <input type="password" id="rpc-token-input" placeholder="Вставьте токен">
+  </div>
+  <div style="display: flex; gap: 10px; margin-top: 15px;">
+    <button class="btn primary" id="btn-rpc-token-save" type="button">Применить</button>
+    <button class="btn" data-close type="button">Отмена</button>
+  </div>
+</div></div>
+
+<!-- МОДАЛКА: ВЕРИФИКАЦИЯ -->
+<div class="modal" id="modal-key-gate" hidden>
+  <div class="modal-card glass-container" style="width: min(460px, 92vw);">
+    <h3>🔐 Верифицируйся</h3>
+    <p style="font-size: 13px; color: var(--muted); margin-bottom: 6px;">
+      Выбери способ получения ключа:
+    </p>
+
+    <div style="display: flex; gap: 10px; margin-bottom: 14px;">
+      <button class="btn primary" id="verify-tg" type="button" style="flex: 1;">
+        ✈️ Telegram
+      </button>
+      <button class="btn primary" id="verify-ds" type="button" style="flex: 1; background: linear-gradient(135deg, #5865f2, #4752c4);">
+        🎮 Discord
+      </button>
+    </div>
+
+    <!-- Мини-инструкция -->
+    <div class="verify-hint">
+      <div class="verify-hint-row"><b>Telegram:</b> подпишись на <b>@doxsof</b> → напиши <code>/start</code> боту → получи ключ.</div>
+      <div class="verify-hint-row"><b>Discord:</b> зайди на сервер → в канале верификации напиши <code>!ORBS</code> → в ЛС боту <code>/key</code> → получи ключ.</div>
+    </div>
+
+    <div class="input-group">
+      <label>Ключ (ORB-XXXXXXXX)</label>
+      <input type="text" id="key-gate-input" placeholder="ORB-XXXXXXXX" autocomplete="off" />
+    </div>
+    <div id="key-gate-error" style="display:none; color: var(--danger); font-size: 12px; margin-top: 6px;"></div>
+    <div style="display: flex; gap: 10px; margin-top: 15px;">
+      <button class="btn primary" id="key-gate-submit" type="button">Войти</button>
+    </div>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="fx.js"></script>
+<script src="app.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>
