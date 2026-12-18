@@ -257,7 +257,7 @@ ShadowORBS <b>не использует твой токен</b> — все за�
 
 ## 💜 Сделано с любовью для сообщества
 
-**Автор:** [desochka_official](https://t.me/desochka_official) · **Лицензия:** MIT · **Версия:** 0.1.0
+**Автор:** [desochka_official](https://t.me/desochka_official) · **Лицензия:** MIT · **Версия:** 0.2.0
 
 <br>
 
